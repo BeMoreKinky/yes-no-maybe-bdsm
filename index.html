@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Preference Rating Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Personal Preference Rating Tool</h1>
+        <p>Rate your preferences privately - all data stays in your browser</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <button id="export-csv-btn" type="button">Export to CSV</button>
+            <button id="clear-data-btn" type="button">Clear All Ratings</button>
+        </section>
+
+        <section class="rating-legend">
+            <h3>Rating Scale:</h3>
+            <div class="legend-items">
+                <span class="legend-item rating-hard-no">Hard No</span>
+                <span class="legend-item rating-soft-no">Soft No</span>
+                <span class="legend-item rating-skip">Skip / N/A</span>
+                <span class="legend-item rating-curious">Curious</span>
+                <span class="legend-item rating-soft-yes">Soft Yes</span>
+                <span class="legend-item rating-hard-yes">Hard Yes</span>
+            </div>
+        </section>
+
+        <section class="ratings-container">
+            <table id="preferences-table">
+                <thead>
+                    <tr>
+                        <th>Preference</th>
+                        <th>Giving</th>
+                        <th>Receiving</th>
+                    </tr>
+                </thead>
+                <tbody id="preferences-tbody">
+                    <!-- Dynamically populated by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Your data is stored locally in your browser and never sent to any server.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

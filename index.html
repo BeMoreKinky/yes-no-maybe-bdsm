@@ -9,45 +9,32 @@
 <body>
     <header>
         <h1>Personal Preference Rating Tool</h1>
-        <p>Rate your preferences privately - all data stays in your browser</p>
+        <p>Your answers describe your current interest. They are not consent to a specific situation.</p>
     </header>
 
     <main>
-        <section class="controls">
+        <section class="controls" aria-label="Data controls">
             <button id="export-csv-btn" type="button">Export to CSV</button>
             <button id="clear-data-btn" type="button">Clear All Ratings</button>
         </section>
 
-        <section class="rating-legend">
-            <h3>Rating Scale:</h3>
+        <section class="rating-legend" aria-labelledby="rating-legend-title">
+            <h2 id="rating-legend-title">Choose one for each question</h2>
             <div class="legend-items">
-                <span class="legend-item rating-hard-no">Hard No</span>
-                <span class="legend-item rating-soft-no">Soft No</span>
-                <span class="legend-item rating-skip">Skip / N/A</span>
-                <span class="legend-item rating-curious">Curious</span>
-                <span class="legend-item rating-soft-yes">Soft Yes</span>
-                <span class="legend-item rating-hard-yes">Hard Yes</span>
+                <span class="legend-item legend-yes">Yes</span>
+                <span class="legend-item legend-no">No</span>
+                <span class="legend-item legend-curious">Maybe</span>
             </div>
         </section>
 
-        <section class="ratings-container">
-            <table id="preferences-table">
-                <thead>
-                    <tr>
-                        <th>Preference</th>
-                        <th>Giving</th>
-                        <th>Receiving</th>
-                    </tr>
-                </thead>
-                <tbody id="preferences-tbody">
-                    <!-- Dynamically populated by JavaScript -->
-                </tbody>
-            </table>
+        <div id="app-messages" aria-live="polite"></div>
+        <section id="preferences-list" class="preferences-list" aria-label="Preference questions">
+            <p class="loading">Loading preferences…</p>
         </section>
     </main>
 
     <footer>
-        <p>Your data is stored locally in your browser and never sent to any server.</p>
+        <p>Your answers describe preferences, not permission. Anyone can change their mind at any time.</p>
     </footer>
 
     <script src="js/script.js"></script>

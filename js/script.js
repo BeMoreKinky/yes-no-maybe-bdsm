@@ -6,11 +6,11 @@ const RATING_SCALE = {
 
 const STORAGE_KEY = 'userPreferenceRatings_v2';
 
-// Global state
+// Application state
 let preferences = [];
 let userRatings = {};
 
-// DOM elements
+// DOM elements used throughout the app
 const preferencesList = document.getElementById('preferences-list');
 const exportCsvBtn = document.getElementById('export-csv-btn');
 const clearDataBtn = document.getElementById('clear-data-btn');
@@ -23,7 +23,7 @@ const compareResults = document.getElementById('compare-results');
 const RATING_TO_CHAR = { yes: 'y', no: 'n', curious: 'm' };
 const CHAR_TO_RATING = { y: 'yes', n: 'no', m: 'curious', '-': null };
 
-// Initialize application
+// Load the preference list and saved answers before wiring up the controls.
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         await loadPreferences();
@@ -43,11 +43,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     } catch (error) {
         showMessage(`Could not load the active preference list: ${error.message}`, 'error');
-        preferencesList.innerHTML = '';
+        preferencesList.replaceChildren();
     }
 });
 
-// Load preferences from JSON file
 async function loadPreferences() {
     const response = await fetch('./data/preferences.json');
 
@@ -63,29 +62,12 @@ async function loadPreferences() {
     preferences = data;
 }
 
-// Load user ratings from localStorage
 function loadUserRatings() {
     const url = new URL(window.location.href);
     const encoded = url.searchParams.get('r');
 
-    if (encoded !== null && encoded.length === preferences.length * 2 &&
-        /^[ynm-]*$/.test(encoded)) {
-        userRatings = {};
-
-        preferences.forEach((preference, index) => {
-            const ratings = {};
-
-            const give = CHAR_TO_RATING[encoded[index * 2]];
-            const receive = CHAR_TO_RATING[encoded[index * 2 + 1]];
-
-            if (give) ratings.give = give;
-            if (receive) ratings.receive = receive;
-
-            if (Object.keys(ratings).length > 0) {
-                userRatings[preference.id] = ratings;
-            }
-        });
-
+    if (encoded !== null && encoded.length === preferences.length * 2 && /^[ynm-]*$/.test(encoded)) {
+        userRatings = decodeRatings(encoded);
         url.searchParams.delete('r');
         window.history.replaceState(null, '', url);
         saveUserRatings();
@@ -94,16 +76,14 @@ function loadUserRatings() {
 
     try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        userRatings =
-            saved && typeof saved === 'object' && !Array.isArray(saved)
-                ? saved
-                : {};
+        userRatings = saved && typeof saved === 'object' && !Array.isArray(saved)
+            ? saved
+            : {};
     } catch {
         userRatings = {};
     }
 }
 
-// Save user ratings to localStorage
 function saveUserRatings() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(userRatings));
@@ -155,9 +135,7 @@ function categoryLabel(category) {
 function createCategoryGroup(label, count, open) {
     const group = document.createElement('details');
     group.className = 'category-group';
-    if (open) {
-        group.open = true;
-    }
+    group.open = open;
 
     const summary = document.createElement('summary');
     summary.className = 'category-summary';
@@ -192,22 +170,29 @@ function renderPreferences() {
     }
 
     const groups = new Map();
-    preferences.forEach(preference => {
-        const key = preference.category || 'other';
-        if (!groups.has(key)) {
-            groups.set(key, []);
+    preferences.forEach((preference) => {
+        const category = preference.category || 'other';
+        if (!groups.has(category)) {
+            groups.set(category, []);
         }
-        groups.get(key).push(preference);
+        groups.get(category).push(preference);
     });
 
-    for (const [category, items] of groups) {
+    // Keep source order for the remaining categories, but surface Basics first.
+    const orderedGroups = [...groups.entries()].sort(([first], [second]) => {
+        if (first === 'basics') return -1;
+        if (second === 'basics') return 1;
+        return 0;
+    });
+
+    orderedGroups.forEach(([category, items]) => {
         const { group, stack } = createCategoryGroup(
             categoryLabel(category),
             items.length,
             category === 'basics'
         );
 
-        items.forEach(preference => {
+        items.forEach((preference) => {
             const card = document.createElement('article');
             card.className = 'preference-card';
 
@@ -224,18 +209,9 @@ function renderPreferences() {
 
             const questionStack = document.createElement('div');
             questionStack.className = 'question-stack';
-
             questionStack.append(
-                createRatingQuestion(
-                    preference,
-                    'give',
-                    'Would you like to initiate or offer this?'
-                ),
-                createRatingQuestion(
-                    preference,
-                    'receive',
-                    'Would you like to receive or experience this?'
-                )
+                createRatingQuestion(preference, 'give', 'Would you like to initiate or offer this?'),
+                createRatingQuestion(preference, 'receive', 'Would you like to receive or experience this?')
             );
 
             card.appendChild(questionStack);
@@ -243,12 +219,11 @@ function renderPreferences() {
         });
 
         preferencesList.appendChild(group);
-    }
+    });
 }
 
-// Save user ratings to URL
 async function shareChoices() {
-    const ratingsCode = preferences.map(preference => {
+    const ratingsCode = preferences.map((preference) => {
         const ratings = userRatings[preference.id] || {};
         return `${RATING_TO_CHAR[ratings.give] || '-'}${RATING_TO_CHAR[ratings.receive] || '-'}`;
     }).join('');
@@ -264,15 +239,12 @@ async function shareChoices() {
     }
 }
 
-// Extract the rating code from a pasted share link or a raw code string.
+// Accept either a copied share URL or the compact rating code itself.
 function parseSharedCode(text) {
     const value = (text || '').trim();
-    if (!value) {
-        return null;
-    }
+    if (!value) return null;
 
     let code = value;
-
     if (/^[ynm-]+$/i.test(value)) {
         code = value.toLowerCase();
     } else {
@@ -284,11 +256,7 @@ function parseSharedCode(text) {
         }
     }
 
-    if (!/^[ynm-]*$/.test(code)) {
-        return null;
-    }
-
-    if (code.length !== preferences.length * 2) {
+    if (!/^[ynm-]*$/.test(code) || code.length !== preferences.length * 2) {
         return null;
     }
 
@@ -301,11 +269,10 @@ function decodeRatings(code) {
     preferences.forEach((preference, index) => {
         const give = CHAR_TO_RATING[code[index * 2]];
         const receive = CHAR_TO_RATING[code[index * 2 + 1]];
-
         const entry = {};
+
         if (give) entry.give = give;
         if (receive) entry.receive = receive;
-
         if (Object.keys(entry).length > 0) {
             ratings[preference.id] = entry;
         }
@@ -314,27 +281,17 @@ function decodeRatings(code) {
     return ratings;
 }
 
-// A role matches when both people answered it and neither said "No".
+// A role is a match when neither person answered No; Maybe is optional.
 function roleMatches(mine, theirs, allowMaybe) {
-    if (!mine || !theirs) {
+    if (!mine || !theirs || mine === 'no' || theirs === 'no') {
         return false;
     }
 
-    if (mine === 'no' || theirs === 'no') {
-        return false;
-    }
-
-    if (!allowMaybe) {
-        return mine === 'yes' && theirs === 'yes';
-    }
-
-    return true;
+    return allowMaybe || (mine === 'yes' && theirs === 'yes');
 }
 
-// Compare local answers against a partner's share code.
 function compareWithPartner() {
     const code = parseSharedCode(compareInput.value);
-
     if (!code) {
         showMessage('That share link or code does not match the current preference list.', 'error');
         return;
@@ -344,11 +301,10 @@ function compareWithPartner() {
     const allowMaybe = compareIncludeMaybe.checked;
     const matches = [];
 
-    preferences.forEach(preference => {
+    preferences.forEach((preference) => {
         const mine = userRatings[preference.id] || {};
         const theirs = partnerRatings[preference.id] || {};
-
-        const sharedRoles = ['give', 'receive'].filter(role =>
+        const sharedRoles = ['give', 'receive'].filter((role) =>
             roleMatches(mine[role], theirs[role], allowMaybe)
         );
 
@@ -370,7 +326,7 @@ function createRoleLine(roleLabel, mine, theirs) {
 
     [
         { who: 'You', value: mine },
-        { who: 'Partner', value: theirs },
+        { who: 'Partner', value: theirs }
     ].forEach((part, index) => {
         if (index > 0) {
             const separator = document.createElement('span');
@@ -400,8 +356,7 @@ function renderCompareResults(matches, allowMaybe) {
         return;
     }
 
-    summary.textContent =
-        `You both agree on ${matches.length} of ${preferences.length} items` +
+    summary.textContent = `You both agree on ${matches.length} of ${preferences.length} items` +
         (allowMaybe ? ' (Yes or Maybe).' : ' (both Yes only).');
     compareResults.appendChild(summary);
 
@@ -420,11 +375,8 @@ function renderCompareResults(matches, allowMaybe) {
             card.appendChild(description);
         }
 
-        sharedRoles.forEach(role => {
-            const roleLabel = role === 'give'
-                ? 'Give / initiate'
-                : 'Receive / experience';
-
+        sharedRoles.forEach((role) => {
+            const roleLabel = role === 'give' ? 'Give / initiate' : 'Receive / experience';
             card.appendChild(createRoleLine(roleLabel, mine[role], theirs[role]));
         });
 
@@ -432,18 +384,12 @@ function renderCompareResults(matches, allowMaybe) {
     });
 }
 
-// Handle rating changes
 function handleRatingChange(event) {
     const input = event.target;
-
-    if (!(input instanceof HTMLInputElement) || input.type !== 'radio') {
-        return;
-    }
+    if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
 
     const { preferenceId, role } = input.dataset;
-    if (!preferenceId || !role || !Object.hasOwn(RATING_SCALE, input.value)) {
-        return;
-    }
+    if (!preferenceId || !role || !Object.hasOwn(RATING_SCALE, input.value)) return;
 
     userRatings[preferenceId] ??= {};
     userRatings[preferenceId][role] = input.value;
@@ -454,19 +400,16 @@ function csvEscape(value) {
     return `"${String(value ?? '').replace(/"/g, '""')}"`;
 }
 
-// Export ratings as CSV
 function exportToCsv() {
     const rows = [['Preference', 'Question', 'Answer']];
 
-    preferences.forEach(preference => {
+    preferences.forEach((preference) => {
         const ratings = userRatings[preference.id] || {};
-
         rows.push([
             preference.name,
             'Would you like to initiate or offer this?',
             RATING_SCALE[ratings.give] || 'Unanswered'
         ]);
-
         rows.push([
             preference.name,
             'Would you like to receive or experience this?',
@@ -474,26 +417,21 @@ function exportToCsv() {
         ]);
     });
 
-    const csv = rows.map(row => row.map(csvEscape).join(',')).join('\n');
+    const csv = rows.map((row) => row.map(csvEscape).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement('a');
     link.href = url;
     link.download = `preferences-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();
-
     URL.revokeObjectURL(url);
     showMessage('CSV exported.', 'success');
 }
 
-// Clear all user data
 function clearAllData() {
-    if (!confirm('Clear all saved ratings? This cannot be undone.')) {
-        return;
-    }
+    if (!confirm('Clear all saved ratings? This cannot be undone.')) return;
 
     userRatings = {};
     localStorage.removeItem(STORAGE_KEY);

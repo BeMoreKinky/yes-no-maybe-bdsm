@@ -148,6 +148,38 @@ function createRatingQuestion(preference, role, legendText) {
     return fieldset;
 }
 
+function categoryLabel(category) {
+    return category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Other';
+}
+
+function createCategoryGroup(label, count, open) {
+    const group = document.createElement('details');
+    group.className = 'category-group';
+    if (open) {
+        group.open = true;
+    }
+
+    const summary = document.createElement('summary');
+    summary.className = 'category-summary';
+
+    const title = document.createElement('h2');
+    title.textContent = label;
+    summary.appendChild(title);
+
+    const badge = document.createElement('span');
+    badge.className = 'category-count';
+    badge.textContent = String(count);
+    summary.appendChild(badge);
+
+    group.appendChild(summary);
+
+    const stack = document.createElement('div');
+    stack.className = 'category-items';
+    group.appendChild(stack);
+
+    return { group, stack };
+}
+
 function renderPreferences() {
     preferencesList.replaceChildren();
 
@@ -159,40 +191,59 @@ function renderPreferences() {
         return;
     }
 
+    const groups = new Map();
     preferences.forEach(preference => {
-        const card = document.createElement('article');
-        card.className = 'preference-card';
-
-        const heading = document.createElement('h2');
-        heading.textContent = preference.name;
-        card.appendChild(heading);
-
-        if (preference.description) {
-            const description = document.createElement('p');
-            description.className = 'preference-description';
-            description.textContent = preference.description;
-            card.appendChild(description);
+        const key = preference.category || 'other';
+        if (!groups.has(key)) {
+            groups.set(key, []);
         }
+        groups.get(key).push(preference);
+    });
 
-        const questionStack = document.createElement('div');
-        questionStack.className = 'question-stack';
-
-        questionStack.append(
-            createRatingQuestion(
-                preference,
-                'give',
-                'Would you like to initiate or offer this?'
-            ),
-            createRatingQuestion(
-                preference,
-                'receive',
-                'Would you like to receive or experience this?'
-            )
+    for (const [category, items] of groups) {
+        const { group, stack } = createCategoryGroup(
+            categoryLabel(category),
+            items.length,
+            category === 'basics'
         );
 
-        card.appendChild(questionStack);
-        preferencesList.appendChild(card);
-    });
+        items.forEach(preference => {
+            const card = document.createElement('article');
+            card.className = 'preference-card';
+
+            const heading = document.createElement('h3');
+            heading.textContent = preference.name;
+            card.appendChild(heading);
+
+            if (preference.description) {
+                const description = document.createElement('p');
+                description.className = 'preference-description';
+                description.textContent = preference.description;
+                card.appendChild(description);
+            }
+
+            const questionStack = document.createElement('div');
+            questionStack.className = 'question-stack';
+
+            questionStack.append(
+                createRatingQuestion(
+                    preference,
+                    'give',
+                    'Would you like to initiate or offer this?'
+                ),
+                createRatingQuestion(
+                    preference,
+                    'receive',
+                    'Would you like to receive or experience this?'
+                )
+            );
+
+            card.appendChild(questionStack);
+            stack.appendChild(card);
+        });
+
+        preferencesList.appendChild(group);
+    }
 }
 
 // Save user ratings to URL

@@ -303,7 +303,7 @@
     "id": "kiss",
     "name": "Kissing (mouth, body)",
     "description": "Kissing on the mouth or body",
-    "category": "touch"
+    "category": "basics"
   },
   {
     "id": "chest",
@@ -411,7 +411,7 @@
     "id": "cuddling",
     "name": "Cuddling",
     "description": "Holding, embracing, and affectionate touch",
-    "category": "touch"
+    "category": "basics"
   },
   {
     "id": "paint",
@@ -735,7 +735,7 @@
     "id": "massage",
     "name": "Massage",
     "description": "Giving or receiving massage",
-    "category": "touch"
+    "category": "basics"
   },
   {
     "id": "magic",
@@ -868,5 +868,167 @@
     "name": "Commanding language",
     "description": "Using commands and orders during play",
     "category": "language"
+  },
+  {
+    "id": "holding_hands",
+    "name": "Holding hands",
+    "description": "Holding hands with a partner",
+    "category": "basics"
+  },
+  {
+    "id": "hugging",
+    "name": "Hugging",
+    "description": "Hugging and embracing",
+    "category": "basics"
+  },
+  {
+    "id": "kiss_cheek",
+    "name": "Kissing (cheek or face)",
+    "description": "Kisses on the cheek or face",
+    "category": "basics"
+  },
+  {
+    "id": "hickey",
+    "name": "Hickeys",
+    "description": "Giving or getting hickeys",
+    "category": "basics"
+  },
+  {
+    "id": "manual_penis",
+    "name": "Manual sex (penis / strap-on)",
+    "description": "Hands or fingers on a penis or strap-on",
+    "category": "basics"
+  },
+  {
+    "id": "manual_testes",
+    "name": "Manual sex (testes)",
+    "description": "Hands or fingers on the testes",
+    "category": "basics"
+  },
+  {
+    "id": "manual_vulva",
+    "name": "Manual sex (vulva, external)",
+    "description": "Hands or fingers on the external vulva",
+    "category": "basics"
+  },
+  {
+    "id": "manual_vagina",
+    "name": "Manual sex (inside vagina)",
+    "description": "Fingers inside the vagina",
+    "category": "basics"
+  },
+  {
+    "id": "manual_anus",
+    "name": "Manual sex (anus)",
+    "description": "Hands or fingers on or inside the anus",
+    "category": "basics"
+  },
+  {
+    "id": "ejaculation",
+    "name": "Ejaculating on a partner",
+    "description": "Ejaculating on or in a partner's body",
+    "category": "basics"
+  },
+  {
+    "id": "oral_vulva",
+    "name": "Oral sex (vulva)",
+    "description": "Mouth or tongue on a vulva",
+    "category": "basics"
+  },
+  {
+    "id": "oral_penis",
+    "name": "Oral sex (penis / strap-on)",
+    "description": "Mouth or tongue on a penis or strap-on",
+    "category": "basics"
+  },
+  {
+    "id": "oral_testes",
+    "name": "Oral sex (testes)",
+    "description": "Mouth or tongue on the testes",
+    "category": "basics"
+  },
+  {
+    "id": "vaginal_intercourse",
+    "name": "Vaginal / front hole intercourse",
+    "description": "Genital intercourse involving a vagina or front hole",
+    "category": "basics"
+  },
+  {
+    "id": "crossdressing",
+    "name": "Cross-dressing",
+    "description": "Wearing clothing of another gender during sex",
+    "category": "basics"
+  },
+  {
+    "id": "restriction",
+    "name": "Movement restriction",
+    "description": "Being held down or having movement restricted",
+    "category": "basics"
+  },
+  {
+    "id": "pinching",
+    "name": "Pinching",
+    "description": "Pinching a partner during play",
+    "category": "basics"
+  },
+  {
+    "id": "menstruation",
+    "name": "Sex during a period",
+    "description": "Sexual activity during a menstrual period",
+    "category": "basics"
+  },
+  {
+    "id": "body_fluids",
+    "name": "Body fluids",
+    "description": "Being exposed to semen, sweat, or other body fluids",
+    "category": "basics"
+  },
+  {
+    "id": "shaving",
+    "name": "Pubic hair grooming",
+    "description": "Shaving or trimming a partner's pubic hair",
+    "category": "basics"
+  },
+  {
+    "id": "affection_public",
+    "name": "Public affection",
+    "description": "Affectionate touching or kissing in public",
+    "category": "basics"
+  },
+  {
+    "id": "naked_lights",
+    "name": "Naked with the lights on",
+    "description": "Being fully naked with a partner with the lights on",
+    "category": "basics"
+  },
+  {
+    "id": "genitals_look",
+    "name": "Genitals being looked at",
+    "description": "A partner looking directly at my genitals",
+    "category": "basics"
+  },
+  {
+    "id": "sexual_history",
+    "name": "Sharing sexual history",
+    "description": "Sharing sexual history with a partner",
+    "category": "basics"
+  },
+  {
+    "id": "condom_use",
+    "name": "Using condoms",
+    "description": "Using condoms during sex",
+    "category": "basics"
+  },
+  {
+    "id": "lube",
+    "name": "Using lubricant",
+    "description": "Using lubricant during sex",
+    "category": "basics"
+  },
+  {
+    "id": "sti_testing",
+    "name": "STI testing",
+    "description": "Getting tested for STIs and sharing results",
+    "category": "basics"
   }
 ]

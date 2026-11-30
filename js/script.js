@@ -14,6 +14,9 @@ let userRatings = {};
 const preferencesList = document.getElementById('preferences-list');
 const exportCsvBtn = document.getElementById('export-csv-btn');
 const clearDataBtn = document.getElementById('clear-data-btn');
+const shareChoicesBtn = document.getElementById('share-choices-btn');
+const RATING_TO_CHAR = { yes: 'y', no: 'n', curious: 'm' };
+const CHAR_TO_RATING = { y: 'yes', n: 'no', m: 'curious', '-': null };
 
 // Initialize application
 document.addEventListener('DOMContentLoaded', async () => {
@@ -25,6 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         preferencesList.addEventListener('change', handleRatingChange);
         exportCsvBtn.addEventListener('click', exportToCsv);
         clearDataBtn.addEventListener('click', clearAllData);
+        shareChoicesBtn.addEventListener('click', shareChoices);
     } catch (error) {
         showMessage(`Could not load the active preference list: ${error.message}`, 'error');
         preferencesList.innerHTML = '';
@@ -49,14 +53,44 @@ async function loadPreferences() {
 
 // Load user ratings from localStorage
 function loadUserRatings() {
+    const url = new URL(window.location.href);
+    const encoded = url.searchParams.get('r');
+
+    if (encoded !== null && encoded.length === preferences.length * 2 &&
+        /^[ynm-]*$/.test(encoded)) {
+        userRatings = {};
+
+        preferences.forEach((preference, index) => {
+            const ratings = {};
+            const give = CHAR_TO_RATING[encoded[index * 2]];
+            const receive = CHAR_TO_RATING[encoded[index * 2 + 1]];
+
+            if (give) ratings.give = give;
+            if (receive) ratings.receive = receive;
+
+            if (Object.keys(ratings).length > 0) {
+                userRatings[preference.id] = ratings;
+            }
+        });
+
+        url.searchParams.delete('r');
+        window.history.replaceState(null, '', url);
+        saveUserRatings();
+        return;
+    }
+
     try {
-        userRatings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        userRatings =
+            saved && typeof saved === 'object' && !Array.isArray(saved)
+                ? saved
+                : {};
     } catch {
         userRatings = {};
     }
 }
 
-// Save user ratings to localStorage
+// Save user ratings ?to localStorage?
 function saveUserRatings() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(userRatings));
@@ -146,6 +180,24 @@ function renderPreferences() {
         card.appendChild(questionStack);
         preferencesList.appendChild(card);
     });
+}
+
+// Save user ratings to URL ??
+async function shareChoices() {
+    const ratingsCode = preferences.map(preference => {
+        const ratings = userRatings[preference.id] || {};
+        return `${RATING_TO_CHAR[ratings.give] || '-'}${RATING_TO_CHAR[ratings.receive] || '-'}`;
+    }).join('');
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('r', ratingsCode);
+
+    try {
+        await navigator.clipboard.writeText(url.toString());
+        showMessage('Share link copied.', 'success');
+    } catch {
+        showMessage('Could not copy the link. Try copying it from the address bar.', 'error');
+    }
 }
 
 // Handle rating changes

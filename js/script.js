@@ -15,6 +15,11 @@ const preferencesList = document.getElementById('preferences-list');
 const exportCsvBtn = document.getElementById('export-csv-btn');
 const clearDataBtn = document.getElementById('clear-data-btn');
 const shareChoicesBtn = document.getElementById('share-choices-btn');
+const compareBtn = document.getElementById('compare-btn');
+const compareInput = document.getElementById('compare-input');
+const compareIncludeMaybe = document.getElementById('compare-include-maybe');
+const compareResults = document.getElementById('compare-results');
+
 const RATING_TO_CHAR = { yes: 'y', no: 'n', curious: 'm' };
 const CHAR_TO_RATING = { y: 'yes', n: 'no', m: 'curious', '-': null };
 
@@ -29,6 +34,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         exportCsvBtn.addEventListener('click', exportToCsv);
         clearDataBtn.addEventListener('click', clearAllData);
         shareChoicesBtn.addEventListener('click', shareChoices);
+        compareBtn.addEventListener('click', compareWithPartner);
+        compareInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                compareWithPartner();
+            }
+        });
     } catch (error) {
         showMessage(`Could not load the active preference list: ${error.message}`, 'error');
         preferencesList.innerHTML = '';
@@ -62,6 +74,7 @@ function loadUserRatings() {
 
         preferences.forEach((preference, index) => {
             const ratings = {};
+
             const give = CHAR_TO_RATING[encoded[index * 2]];
             const receive = CHAR_TO_RATING[encoded[index * 2 + 1]];
 
@@ -90,7 +103,7 @@ function loadUserRatings() {
     }
 }
 
-// Save user ratings ?to localStorage?
+// Save user ratings to localStorage
 function saveUserRatings() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(userRatings));
@@ -182,7 +195,7 @@ function renderPreferences() {
     });
 }
 
-// Save user ratings to URL ??
+// Save user ratings to URL
 async function shareChoices() {
     const ratingsCode = preferences.map(preference => {
         const ratings = userRatings[preference.id] || {};
@@ -198,6 +211,174 @@ async function shareChoices() {
     } catch {
         showMessage('Could not copy the link. Try copying it from the address bar.', 'error');
     }
+}
+
+// Extract the rating code from a pasted share link or a raw code string.
+function parseSharedCode(text) {
+    const value = (text || '').trim();
+    if (!value) {
+        return null;
+    }
+
+    let code = value;
+
+    if (/^[ynm-]+$/i.test(value)) {
+        code = value.toLowerCase();
+    } else {
+        try {
+            const url = new URL(value, window.location.href);
+            code = url.searchParams.get('r') || '';
+        } catch {
+            return null;
+        }
+    }
+
+    if (!/^[ynm-]*$/.test(code)) {
+        return null;
+    }
+
+    if (code.length !== preferences.length * 2) {
+        return null;
+    }
+
+    return code;
+}
+
+function decodeRatings(code) {
+    const ratings = {};
+
+    preferences.forEach((preference, index) => {
+        const give = CHAR_TO_RATING[code[index * 2]];
+        const receive = CHAR_TO_RATING[code[index * 2 + 1]];
+
+        const entry = {};
+        if (give) entry.give = give;
+        if (receive) entry.receive = receive;
+
+        if (Object.keys(entry).length > 0) {
+            ratings[preference.id] = entry;
+        }
+    });
+
+    return ratings;
+}
+
+// A role matches when both people answered it and neither said "No".
+function roleMatches(mine, theirs, allowMaybe) {
+    if (!mine || !theirs) {
+        return false;
+    }
+
+    if (mine === 'no' || theirs === 'no') {
+        return false;
+    }
+
+    if (!allowMaybe) {
+        return mine === 'yes' && theirs === 'yes';
+    }
+
+    return true;
+}
+
+// Compare local answers against a partner's share code.
+function compareWithPartner() {
+    const code = parseSharedCode(compareInput.value);
+
+    if (!code) {
+        showMessage('That share link or code does not match the current preference list.', 'error');
+        return;
+    }
+
+    const partnerRatings = decodeRatings(code);
+    const allowMaybe = compareIncludeMaybe.checked;
+    const matches = [];
+
+    preferences.forEach(preference => {
+        const mine = userRatings[preference.id] || {};
+        const theirs = partnerRatings[preference.id] || {};
+
+        const sharedRoles = ['give', 'receive'].filter(role =>
+            roleMatches(mine[role], theirs[role], allowMaybe)
+        );
+
+        if (sharedRoles.length > 0) {
+            matches.push({ preference, sharedRoles, mine, theirs });
+        }
+    });
+
+    renderCompareResults(matches, allowMaybe);
+}
+
+function createRoleLine(roleLabel, mine, theirs) {
+    const line = document.createElement('p');
+    line.className = 'compare-role';
+
+    const strong = document.createElement('strong');
+    strong.textContent = `${roleLabel}: `;
+    line.appendChild(strong);
+
+    [
+        { who: 'You', value: mine },
+        { who: 'Partner', value: theirs },
+    ].forEach((part, index) => {
+        if (index > 0) {
+            const separator = document.createElement('span');
+            separator.className = 'compare-sep';
+            separator.textContent = ' · ';
+            line.appendChild(separator);
+        }
+
+        const chip = document.createElement('span');
+        chip.className = `compare-chip compare-chip-${part.value || 'unanswered'}`;
+        chip.textContent = `${part.who}: ${part.value ? RATING_SCALE[part.value] : 'Unanswered'}`;
+        line.appendChild(chip);
+    });
+
+    return line;
+}
+
+function renderCompareResults(matches, allowMaybe) {
+    compareResults.replaceChildren();
+
+    const summary = document.createElement('p');
+    summary.className = 'compare-summary';
+
+    if (matches.length === 0) {
+        summary.textContent = 'No shared answers were found with these ratings.';
+        compareResults.appendChild(summary);
+        return;
+    }
+
+    summary.textContent =
+        `You both agree on ${matches.length} of ${preferences.length} items` +
+        (allowMaybe ? ' (Yes or Maybe).' : ' (both Yes only).');
+    compareResults.appendChild(summary);
+
+    matches.forEach(({ preference, sharedRoles, mine, theirs }) => {
+        const card = document.createElement('article');
+        card.className = 'compare-match';
+
+        const heading = document.createElement('h3');
+        heading.textContent = preference.name;
+        card.appendChild(heading);
+
+        if (preference.description) {
+            const description = document.createElement('p');
+            description.className = 'compare-description';
+            description.textContent = preference.description;
+            card.appendChild(description);
+        }
+
+        sharedRoles.forEach(role => {
+            const roleLabel = role === 'give'
+                ? 'Give / initiate'
+                : 'Receive / experience';
+
+            card.appendChild(createRoleLine(roleLabel, mine[role], theirs[role]));
+        });
+
+        compareResults.appendChild(card);
+    });
 }
 
 // Handle rating changes

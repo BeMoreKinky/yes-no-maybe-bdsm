@@ -2,251 +2,871 @@
   {
     "id": "rope_bondage",
     "name": "Rope Bondage",
-    "description": "Using ropes for restraint, decoration, or sensation play"
+    "description": "Using ropes for restraint, decoration, or sensation play",
+    "category": "bondage"
   },
   {
     "id": "impact_play",
     "name": "Impact Play",
-    "description": "Spanking, flogging, paddling, and similar activities"
+    "description": "Spanking, flogging, paddling, and similar activities",
+    "category": "impact"
   },
   {
     "id": "sensory_deprivation",
     "name": "Sensory Deprivation",
-    "description": "Blindfolds, earplugs, or other ways to limit senses"
+    "description": "Blindfolds, earplugs, or other ways to limit senses",
+    "category": "sensation"
   },
   {
     "id": "role_play",
     "name": "Role Play",
-    "description": "Acting out different characters or scenarios"
+    "description": "Acting out different characters or scenarios",
+    "category": "dynamics"
   },
   {
     "id": "power_exchange",
     "name": "Power Exchange",
-    "description": "Dominant/submissive dynamics and control"
+    "description": "Dominant/submissive dynamics and control",
+    "category": "psychological"
   },
   {
     "id": "oral_sex",
     "name": "Oral Sex",
-    "description": "Using mouth and tongue for sexual pleasure"
+    "description": "Using mouth and tongue for sexual pleasure",
+    "category": "sex"
   },
   {
     "id": "anal_play",
     "name": "Anal Play",
-    "description": "Any form of anal stimulation or penetration"
+    "description": "Any form of anal stimulation or penetration",
+    "category": "sex"
   },
   {
     "id": "toys_vibrators",
     "name": "Toys & Vibrators",
-    "description": "Using sex toys for pleasure and stimulation"
+    "description": "Using sex toys for pleasure and stimulation",
+    "category": "toys / gear"
   },
   {
     "id": "exhibitionism",
     "name": "Exhibitionism",
-    "description": "Being watched or performing for others"
+    "description": "Being watched or performing for others",
+    "category": "psychological"
   },
   {
     "id": "voyeurism",
     "name": "Voyeurism",
-    "description": "Watching others in intimate situations"
+    "description": "Watching others in intimate situations",
+    "category": "psychological"
   },
   {
     "id": "temperature_play",
     "name": "Temperature Play",
-    "description": "Using hot or cold objects for sensation"
+    "description": "Using hot or cold objects for sensation",
+    "category": "sensation"
   },
   {
     "id": "wax_play",
     "name": "Wax Play",
-    "description": "Dripping hot wax on the body for sensation"
+    "description": "Dripping hot wax on the body for sensation",
+    "category": "sensation"
   },
   {
     "id": "nipple_play",
     "name": "Nipple Play",
-    "description": "Stimulation, pinching, or clamping of nipples"
+    "description": "Stimulation, pinching, or clamping of nipples",
+    "category": "touch"
   },
   {
     "id": "public_play",
     "name": "Public Play",
-    "description": "Sexual activities in semi-public or risky locations"
+    "description": "Sexual activities in semi-public or risky locations",
+    "category": "sex"
   },
   {
     "id": "humiliation",
     "name": "Humiliation",
-    "description": "Consensual degradation or embarrassment play"
+    "description": "Consensual degradation or embarrassment play",
+    "category": "psychological"
   },
   {
     "id": "praise_kink",
     "name": "Praise Kink",
-    "description": "Getting aroused by compliments and verbal affirmation"
+    "description": "Getting aroused by compliments and verbal affirmation",
+    "category": "psychological"
   },
   {
     "id": "degradation",
     "name": "Degradation",
-    "description": "Consensual name-calling and verbal humiliation"
+    "description": "Consensual name-calling and verbal humiliation",
+    "category": "psychological"
   },
   {
     "id": "choking",
     "name": "Choking/Breath Play",
-    "description": "Restricting breathing for heightened sensation"
+    "description": "Restricting breathing for heightened sensation",
+    "category": "bondage"
   },
   {
     "id": "hair_pulling",
     "name": "Hair Pulling",
-    "description": "Using hair as a means of control or sensation"
+    "description": "Using hair as a means of control or sensation",
+    "category": "pain"
   },
   {
     "id": "biting",
     "name": "Biting",
-    "description": "Using teeth for marking or sensation play"
+    "description": "Using teeth for marking or sensation play",
+    "category": "pain"
   },
   {
     "id": "scratching",
     "name": "Scratching",
-    "description": "Using nails to create sensation or marks"
+    "description": "Using nails to create sensation or marks",
+    "category": "sensation"
   },
   {
     "id": "threesome_mfm",
     "name": "Threesome (MFM)",
-    "description": "Sexual activity with two males and one female"
+    "description": "Sexual activity with two males and one female",
+    "category": "dynamics"
   },
   {
     "id": "threesome_ffm",
     "name": "Threesome (FFM)",
-    "description": "Sexual activity with two females and one male"
+    "description": "Sexual activity with two females and one male",
+    "category": "dynamics"
   },
   {
     "id": "group_play",
     "name": "Group Play",
-    "description": "Sexual activities involving more than three people"
+    "description": "Sexual activities involving more than three people",
+    "category": "dynamics"
   },
   {
     "id": "cuckolding",
     "name": "Cuckolding",
-    "description": "Watching partner with someone else"
+    "description": "Watching partner with someone else",
+    "category": "dynamics"
   },
   {
     "id": "swinging",
     "name": "Swinging",
-    "description": "Partner swapping with other couples"
+    "description": "Partner swapping with other couples",
+    "category": "dynamics"
   },
   {
     "id": "feet_worship",
     "name": "Feet/Foot Worship",
-    "description": "Sexual focus on feet and foot-related activities"
+    "description": "Sexual focus on feet and foot-related activities",
+    "category": "sensation"
   },
   {
     "id": "pantyhose_stockings",
     "name": "Pantyhose/Stockings",
-    "description": "Sexual interest in hosiery and leg wear"
+    "description": "Sexual interest in hosiery and leg wear",
+    "category": "toys / gear"
   },
   {
     "id": "lingerie",
     "name": "Lingerie",
-    "description": "Wearing or seeing others in sexy underwear"
+    "description": "Wearing or seeing others in sexy underwear",
+    "category": "toys / gear"
   },
   {
     "id": "latex_leather",
     "name": "Latex/Leather",
-    "description": "Wearing or touching latex, leather, or rubber materials"
+    "description": "Wearing or touching latex, leather, or rubber materials",
+    "category": "toys / gear"
   },
   {
     "id": "uniform_fetish",
     "name": "Uniform Fetish",
-    "description": "Sexual attraction to uniforms or professional attire"
+    "description": "Sexual attraction to uniforms or professional attire",
+    "category": "toys / gear"
   },
   {
     "id": "age_play",
     "name": "Age Play",
-    "description": "Role playing different ages (adult participants only)"
+    "description": "Role playing different ages (adult participants only)",
+    "category": "dynamics"
   },
   {
     "id": "pet_play",
     "name": "Pet Play",
-    "description": "Taking on animal personas or characteristics"
+    "description": "Taking on animal personas or characteristics",
+    "category": "dynamics"
   },
   {
     "id": "medical_play",
     "name": "Medical Play",
-    "description": "Doctor/patient scenarios and medical equipment"
+    "description": "Doctor/patient scenarios and medical equipment",
+    "category": "dynamics"
   },
   {
     "id": "chastity",
     "name": "Chastity",
-    "description": "Sexual denial through devices or psychological means"
+    "description": "Sexual denial through devices or psychological means",
+    "category": "bondage"
   },
   {
     "id": "orgasm_control",
     "name": "Orgasm Control",
-    "description": "Controlling when and how orgasms occur"
+    "description": "Controlling when and how orgasms occur",
+    "category": "psychological"
   },
   {
     "id": "edging",
     "name": "Edging",
-    "description": "Bringing to the brink of orgasm repeatedly"
+    "description": "Bringing to the brink of orgasm repeatedly",
+    "category": "sex"
   },
   {
     "id": "forced_orgasms",
     "name": "Forced Orgasms",
-    "description": "Continuing stimulation beyond normal comfort"
+    "description": "Continuing stimulation beyond normal comfort",
+    "category": "psychological"
   },
   {
     "id": "double_penetration",
     "name": "Double Penetration",
-    "description": "Simultaneous penetration of two orifices"
+    "description": "Simultaneous penetration of two orifices",
+    "category": "sex"
   },
   {
     "id": "fisting",
     "name": "Fisting",
-    "description": "Insertion of entire hand for sexual pleasure"
+    "description": "Insertion of entire hand for sexual pleasure",
+    "category": "sex"
   },
   {
     "id": "golden_showers",
     "name": "Golden Showers",
-    "description": "Urination as part of sexual activity"
+    "description": "Urination as part of sexual activity",
+    "category": "dynamics"
   },
   {
     "id": "spit_play",
     "name": "Spit Play",
-    "description": "Using saliva in sexual activities"
+    "description": "Using saliva in sexual activities",
+    "category": "sensation"
   },
   {
     "id": "face_sitting",
     "name": "Face Sitting",
-    "description": "Sitting on partner's face for oral pleasure"
+    "description": "Sitting on partner's face for oral pleasure",
+    "category": "sex"
   },
   {
     "id": "rimming",
     "name": "Rimming",
-    "description": "Oral stimulation of the anal area"
+    "description": "Oral stimulation of the anal area",
+    "category": "sex"
   },
   {
     "id": "dirty_talk",
     "name": "Dirty Talk",
-    "description": "Explicit verbal communication during intimacy"
+    "description": "Explicit verbal communication during intimacy",
+    "category": "sex"
   },
   {
     "id": "sexting",
     "name": "Sexting",
-    "description": "Sexual communication through text messages"
+    "description": "Sexual communication through text messages",
+    "category": "sex"
   },
   {
     "id": "phone_sex",
     "name": "Phone Sex",
-    "description": "Sexual communication through voice calls"
+    "description": "Sexual communication through voice calls",
+    "category": "sex"
   },
   {
     "id": "cam_shows",
     "name": "Cam Shows",
-    "description": "Performing or watching sexual activities on camera"
+    "description": "Performing or watching sexual activities on camera",
+    "category": "sex"
   },
   {
     "id": "recording_videos",
     "name": "Recording Videos",
-    "description": "Making personal intimate recordings"
+    "description": "Making personal intimate recordings",
+    "category": "sex"
   },
   {
     "id": "taking_photos",
     "name": "Taking Photos",
-    "description": "Photography during intimate moments"
+    "description": "Photography during intimate moments",
+    "category": "sex"
+  },
+  {
+    "id": "kiss",
+    "name": "Kissing (mouth, body)",
+    "description": "Kissing on the mouth or body",
+    "category": "touch"
+  },
+  {
+    "id": "chest",
+    "name": "Chest play (licking, sucking, biting, groping)",
+    "description": "Licking, sucking, biting, or groping the chest",
+    "category": "touch"
+  },
+  {
+    "id": "dryhump",
+    "name": "Dry humping / clothed rubbing",
+    "description": "Rubbing bodies together while still clothed",
+    "category": "touch"
+  },
+  {
+    "id": "outercourse",
+    "name": "Outercourse / unclothed rubbing / frottage",
+    "description": "Rubbing bodies together without penetration",
+    "category": "touch"
+  },
+  {
+    "id": "genitaltouching",
+    "name": "External genital touching",
+    "description": "Touching or rubbing genitals by hand",
+    "category": "touch"
+  },
+  {
+    "id": "frontholepenetration",
+    "name": "Front hole penetration (fingers, toys)",
+    "description": "Penetrating the front hole with fingers or toys",
+    "category": "sex"
+  },
+  {
+    "id": "strapon",
+    "name": "Strap-ons / dildos",
+    "description": "Using strap-on harnesses or dildos",
+    "category": "sex"
+  },
+  {
+    "id": "packer",
+    "name": "Packers",
+    "description": "Wearing a packer to create a bulge",
+    "category": "toys / gear"
+  },
+  {
+    "id": "stroker",
+    "name": "Strokers / masturbation sleeves",
+    "description": "Using strokers or masturbation sleeves",
+    "category": "toys / gear"
+  },
+  {
+    "id": "dp",
+    "name": "Double penetration",
+    "description": "Penetrating two orifices at the same time",
+    "category": "sex"
+  },
+  {
+    "id": "tp",
+    "name": "Triple penetration",
+    "description": "Penetrating three orifices at the same time",
+    "category": "sex"
+  },
+  {
+    "id": "gspot",
+    "name": "G-spot stimulation",
+    "description": "Stimulating the G-spot",
+    "category": "sex"
+  },
+  {
+    "id": "squirting",
+    "name": "Squirting / ejaculation",
+    "description": "Squirting or ejaculation during play",
+    "category": "sex"
+  },
+  {
+    "id": "masturbation",
+    "name": "Mutual Masturbation",
+    "description": "Masturbating together with a partner",
+    "category": "sex"
+  },
+  {
+    "id": "masturbation-watch",
+    "name": "Watching Masturbation",
+    "description": "Watching a partner masturbate",
+    "category": "sex"
+  },
+  {
+    "id": "punching",
+    "name": "Punching",
+    "description": "Striking the body with punches",
+    "category": "impact"
+  },
+  {
+    "id": "slapping",
+    "name": "Slapping",
+    "description": "Striking the body or face with slaps",
+    "category": "impact"
+  },
+  {
+    "id": "roughbody",
+    "name": "Rough body play",
+    "description": "Physically intense handling such as pinning or tossing",
+    "category": "pain"
+  },
+  {
+    "id": "cuddling",
+    "name": "Cuddling",
+    "description": "Holding, embracing, and affectionate touch",
+    "category": "touch"
+  },
+  {
+    "id": "paint",
+    "name": "Body Paint",
+    "description": "Decorating the body with paint",
+    "category": "toys / gear"
+  },
+  {
+    "id": "buttplug",
+    "name": "Butt plugs",
+    "description": "Wearing or using butt plugs",
+    "category": "sex"
+  },
+  {
+    "id": "cage",
+    "name": "Cages",
+    "description": "Confinement in a cage",
+    "category": "bondage"
+  },
+  {
+    "id": "cane",
+    "name": "Canes",
+    "description": "Striking with a cane",
+    "category": "impact"
+  },
+  {
+    "id": "chain",
+    "name": "Chains",
+    "description": "Using chains for restraint or decoration",
+    "category": "bondage"
+  },
+  {
+    "id": "clothespin",
+    "name": "Clothespins",
+    "description": "Attaching clothespins to the skin",
+    "category": "pain"
+  },
+  {
+    "id": "costume",
+    "name": "Costumes / Lingerie",
+    "description": "Dressing up in costumes or lingerie",
+    "category": "toys / gear"
+  },
+  {
+    "id": "cuff",
+    "name": "Cuffs",
+    "description": "Restraining wrists or ankles with cuffs",
+    "category": "bondage"
+  },
+  {
+    "id": "gag",
+    "name": "Gags",
+    "description": "Wearing a gag to limit speech",
+    "category": "bondage"
+  },
+  {
+    "id": "crop",
+    "name": "Riding crops",
+    "description": "Striking with a riding crop",
+    "category": "impact"
+  },
+  {
+    "id": "spreader",
+    "name": "Spreader bars",
+    "description": "Using spreader bars to hold limbs apart",
+    "category": "toys / gear"
+  },
+  {
+    "id": "stim",
+    "name": "E-stim toys",
+    "description": "Using electrical stimulation toys",
+    "category": "toys / gear"
+  },
+  {
+    "id": "whip",
+    "name": "Whips",
+    "description": "Striking with a whip",
+    "category": "impact"
+  },
+  {
+    "id": "collar",
+    "name": "Collars",
+    "description": "Wearing a collar",
+    "category": "bondage"
+  },
+  {
+    "id": "hood",
+    "name": "Hoods",
+    "description": "Wearing a hood to cover the head",
+    "category": "bondage"
+  },
+  {
+    "id": "clamp",
+    "name": "Clamps",
+    "description": "Applying clamps to nipples or other skin",
+    "category": "pain"
+  },
+  {
+    "id": "food",
+    "name": "Food play (sploshing)",
+    "description": "Using food on the body or during play",
+    "category": "sensation"
+  },
+  {
+    "id": "wrestling",
+    "name": "Wrestling",
+    "description": "Physically wrestling or fighting for control",
+    "category": "dynamics"
+  },
+  {
+    "id": "tickling",
+    "name": "Tickling",
+    "description": "Tickling the body",
+    "category": "sensation"
+  },
+  {
+    "id": "smoking",
+    "name": "Smoking",
+    "description": "Incorporating smoking into play",
+    "category": "sensation"
+  },
+  {
+    "id": "needle",
+    "name": "Piercing / Needle Play",
+    "description": "Temporary piercing with play needles",
+    "category": "pain"
+  },
+  {
+    "id": "punishment",
+    "name": "Punishment",
+    "description": "Administering or receiving punishment",
+    "category": "psychological"
+  },
+  {
+    "id": "porn",
+    "name": "Porn (watching)",
+    "description": "Watching porn alone or together",
+    "category": "sex"
+  },
+  {
+    "id": "party",
+    "name": "Sex Parties",
+    "description": "Attending sex parties or play events",
+    "category": "sex"
+  },
+  {
+    "id": "orgasmdenial",
+    "name": "Orgasm denial",
+    "description": "Being denied orgasm for a set time",
+    "category": "psychological"
+  },
+  {
+    "id": "marks",
+    "name": "Marks / Bruises",
+    "description": "Intentionally leaving marks or bruises",
+    "category": "pain"
+  },
+  {
+    "id": "scat",
+    "name": "Scat Play",
+    "description": "Playing with feces",
+    "category": "dynamics"
+  },
+  {
+    "id": "blood",
+    "name": "Blood Play",
+    "description": "Play involving blood, such as cutting",
+    "category": "pain"
+  },
+  {
+    "id": "service",
+    "name": "Service",
+    "description": "Performing acts of service for a partner",
+    "category": "dynamics"
+  },
+  {
+    "id": "teasing",
+    "name": "Teasing",
+    "description": "Teasing or tormenting without release",
+    "category": "psychological"
+  },
+  {
+    "id": "submission",
+    "name": "Submission",
+    "description": "Taking a submissive role",
+    "category": "psychological"
+  },
+  {
+    "id": "domination",
+    "name": "Domination",
+    "description": "Taking a dominant role",
+    "category": "psychological"
+  },
+  {
+    "id": "objectification",
+    "name": "Objectification",
+    "description": "Being treated as an object or property",
+    "category": "psychological"
+  },
+  {
+    "id": "brat",
+    "name": "Brattiness",
+    "description": "Playfully defying a dominant",
+    "category": "dynamics"
+  },
+  {
+    "id": "kidnapping",
+    "name": "Kidnapping",
+    "description": "Staged abduction or capture scenes",
+    "category": "dynamics"
+  },
+  {
+    "id": "interrogation",
+    "name": "Interrogation",
+    "description": "Prisoner and interrogator scenarios",
+    "category": "psychological"
+  },
+  {
+    "id": "cnc",
+    "name": "Consensual Non-Consent",
+    "description": "Scenes agreed to in advance where refusal is part of the role",
+    "category": "psychological"
+  },
+  {
+    "id": "furry",
+    "name": "Furry Play",
+    "description": "Playing with animal personas or costumes",
+    "category": "dynamics"
+  },
+  {
+    "id": "care",
+    "name": "Care",
+    "description": "Nurturing, aftercare, and caring dynamics",
+    "category": "psychological"
+  },
+  {
+    "id": "worship",
+    "name": "Worship",
+    "description": "Worshipping a partner's body or presence",
+    "category": "psychological"
+  },
+  {
+    "id": "ignored",
+    "name": "Being Ignored",
+    "description": "Being ignored or neglected by a partner",
+    "category": "psychological"
+  },
+  {
+    "id": "tortured",
+    "name": "Being Tortured",
+    "description": "Elaborate torture scenes",
+    "category": "psychological"
+  },
+  {
+    "id": "impossible",
+    "name": "Being Asked to do the Impossible",
+    "description": "Being given impossible tasks or demands",
+    "category": "psychological"
+  },
+  {
+    "id": "bodyworship",
+    "name": "Body / Genital Worship",
+    "description": "Worshipping a partner's body or genitals",
+    "category": "sex"
+  },
+  {
+    "id": "incest",
+    "name": "Incest Roleplay",
+    "description": "Roleplaying family relationships",
+    "category": "dynamics"
+  },
+  {
+    "id": "knife",
+    "name": "Knife Play",
+    "description": "Using knives for sensation or threat",
+    "category": "pain"
+  },
+  {
+    "id": "bootblacking",
+    "name": "Boot Blacking",
+    "description": "Caring for and polishing a partner's boots",
+    "category": "dynamics"
+  },
+  {
+    "id": "bootworship",
+    "name": "Boot Worship",
+    "description": "Worshipping boots or shoes",
+    "category": "dynamics"
+  },
+  {
+    "id": "saran",
+    "name": "Saran Wrapping",
+    "description": "Wrapping the body in plastic wrap",
+    "category": "bondage"
+  },
+  {
+    "id": "orders",
+    "name": "Following Orders",
+    "description": "Following orders given by a partner",
+    "category": "dynamics"
+  },
+  {
+    "id": "eyecontact",
+    "name": "Eye Contact",
+    "description": "Maintaining or being denied eye contact",
+    "category": "psychological"
+  },
+  {
+    "id": "praise",
+    "name": "Praise",
+    "description": "Receiving praise and affirmation during play",
+    "category": "psychological"
+  },
+  {
+    "id": "sissy",
+    "name": "Feminization / Sissification",
+    "description": "Being dressed or addressed in a feminized way",
+    "category": "dynamics"
+  },
+  {
+    "id": "massage",
+    "name": "Massage",
+    "description": "Giving or receiving massage",
+    "category": "touch"
+  },
+  {
+    "id": "magic",
+    "name": "Sex Magic / Spirituality",
+    "description": "Combining play with spiritual or magical practice",
+    "category": "psychological"
+  },
+  {
+    "id": "gender",
+    "name": "Gender Play",
+    "description": "Exploring gender expression during play",
+    "category": "dynamics"
+  },
+  {
+    "id": "longdistance",
+    "name": "Long-Distance Sex (phone, video call)",
+    "description": "Sexual activity over phone or video call",
+    "category": "sex"
+  },
+  {
+    "id": "ropesuspension",
+    "name": "Rope Suspension",
+    "description": "Suspending the body with ropes",
+    "category": "bondage"
+  },
+  {
+    "id": "masculinelanguage",
+    "name": "Masculine-coded language (Boy / handsome / Daddy, dick, etc.)",
+    "description": "Using masculine-coded names and words",
+    "category": "language"
+  },
+  {
+    "id": "femininelanguage",
+    "name": "Feminine-coded language (Girl, pretty, Mommy, tits, etc.)",
+    "description": "Using feminine-coded names and words",
+    "category": "language"
+  },
+  {
+    "id": "neutrallanguage",
+    "name": "Gender neutral language",
+    "description": "Using gender neutral names and words",
+    "category": "language"
+  },
+  {
+    "id": "degradinglanguage",
+    "name": "Degrading language",
+    "description": "Using degrading names and words",
+    "category": "language"
+  },
+  {
+    "id": "lovinglanguage",
+    "name": "Loving language",
+    "description": "Using loving and affectionate words",
+    "category": "language"
+  },
+  {
+    "id": "explicitlanguage",
+    "name": "Explicit language",
+    "description": "Using explicit sexual language",
+    "category": "language"
+  },
+  {
+    "id": "title",
+    "name": "Special names or titles, (e.g. Sir, babygirl, etc.)",
+    "description": "Using special names or titles such as Sir",
+    "category": "language"
+  },
+  {
+    "id": "stomping",
+    "name": "Stomping",
+    "description": "Stepping or stomping on the body",
+    "category": "impact"
+  },
+  {
+    "id": "neck-touch",
+    "name": "Neck Touching, Kissing",
+    "description": "Touching or kissing the neck",
+    "category": "touch"
+  },
+  {
+    "id": "ass-touch",
+    "name": "Ass Touching, Groping",
+    "description": "Touching or groping the ass",
+    "category": "touch"
+  },
+  {
+    "id": "compression",
+    "name": "Body Compression",
+    "description": "Applying pressure by wrapping or squeezing the body",
+    "category": "sensation"
+  },
+  {
+    "id": "verbalbondage",
+    "name": "Verbal Bondage",
+    "description": "Being held in place by commands alone",
+    "category": "bondage"
+  },
+  {
+    "id": "drugged",
+    "name": "Consensual Drunk/Drugged Play",
+    "description": "Scenes involving consensual intoxication",
+    "category": "psychological"
+  },
+  {
+    "id": "sleepy",
+    "name": "Sleepy Sex",
+    "description": "Play with a sleepy or waking partner",
+    "category": "psychological"
+  },
+  {
+    "id": "genital_torture",
+    "name": "Genital Torture",
+    "description": "Intense impact or torture on the genitals",
+    "category": "pain"
+  },
+  {
+    "id": "suctiondevice",
+    "name": "Suction device / enlarger",
+    "description": "Using suction devices on the body",
+    "category": "toys / gear"
+  },
+  {
+    "id": "coercivelanguage",
+    "name": "Coercive language",
+    "description": "Using coercive or threatening language",
+    "category": "language"
+  },
+  {
+    "id": "commandinglanguage",
+    "name": "Commanding language",
+    "description": "Using commands and orders during play",
+    "category": "language"
   }
 ]
